@@ -2,24 +2,21 @@
 
 namespace Database\Seeders;
 
+use App\Models\Miner;
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
     /**
-     * Seed the application's database.
+     * Two demo accounts (password: "password") so the ownership rules can be tried by hand.
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $alice = User::factory()->create(['name' => 'Alice', 'email' => 'alice@example.com']);
+        $bob = User::factory()->create(['name' => 'Bob', 'email' => 'bob@example.com']);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        Miner::factory()->count(3)->for($alice)->create();
+        Miner::factory()->count(2)->for($bob)->create();
     }
 }
