@@ -1,0 +1,22 @@
+# /etc/systemd/system/miners-backup.service
+[Unit]
+Description=Encrypted off-site backup of the miners app
+Wants=network-online.target
+After=network-online.target mysql.service
+
+[Service]
+Type=oneshot
+User=backup
+Group=backup
+ExecStart=/usr/local/bin/miners-backup
+Nice=10
+IOSchedulingClass=idle
+# Read (never write) the app's files whatever their permissions, for this job only.
+AmbientCapabilities=CAP_DAC_READ_SEARCH
+CapabilityBoundingSet=CAP_DAC_READ_SEARCH
+# Hardening: the job only needs to read the app's files and write to /tmp.
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=true
+NoNewPrivileges=true
+ReadOnlyPaths=/var/www/miners
